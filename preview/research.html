@@ -85,46 +85,12 @@
             <p class="links"><a href="https://arxiv.org/abs/2611.25587">arXiv:2611.25587 <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ArrowUpRight"></use></svg></a></p>
           </div>
         </article>
-        <article class="work" id="topogen" data-topics="vision language" data-label="TopoGen">
-          <figure class="result">
-            <a href="../images/topogen-method.png"><img decoding="async" src="../images/topogen-method.png" width="843" height="438" loading="lazy" alt="TopoGen topology-guided training and executable CAD generation"></a>
-            <a href="../images/cad-examples.png"><img decoding="async" src="../images/cad-examples.png" width="1595" height="971" loading="lazy" alt="Gallery of diverse CAD models from the TopoGen paper"></a>
-            
-            
-            
-          </figure>
-          <div class="work-body">
-          <h3>TopoGen: Topology-Guided Multimodal Generation for Executable CadQuery Synthesis</h3>
-          <p class="meta"><strong>ICLR 2027 submission</strong> · <em>Second author</em></p>
-          <p>Different CAD programs can produce the same shape but use different modeling operations. I built <strong>TopoCAD-1M</strong> and encoded geometric constraints as graphs to fine-tune a multimodal model on point clouds and images. Our reinforcement learning method, ToRPO, rewards the right operations as well as the final geometry.</p>
-        </div>
-        </article>
-        <article class="work" id="kv-thickets" data-topics="language" data-label="KV Thickets">
-          <figure class="result">
-            <a href="../images/kv-overview-updated.png"><img decoding="async" src="../images/kv-overview-updated.png" width="1530" height="1051" loading="lazy" alt="KV Thickets: random search in prefix-KV space"></a>
-            
-            <a href="../images/kv-results.png"><img decoding="async" src="../images/kv-results.png" width="1745" height="970" loading="lazy" alt="Radar-chart benchmark comparisons across seven language models"></a>
-            
-          </figure>
-          <div class="work-body">
-          <h3>KV Thickets: Task Experts from Random Prefix-Cache Perturbations</h3>
-          <p class="meta"><strong>ICLR 2027 submission</strong> · <em>Co-author</em></p>
-          <p>Can a frozen language model adapt to a task without changing the prompt? We perturbed the cached prefix keys and values, selected candidates on labeled examples and reused them across inputs. In exploratory vLLM experiments across <strong>seven models and seven benchmarks</strong>, we evaluated candidate voting on examples held out from selection. The benchmark pools had been examined previously, so the results are descriptive.</p>
-        </div>
-        </article>
         <article class="work" id="seggeogs" data-topics="vision" data-label="3D Gaussian Splatting">
           <figure class="result"><a href="../images/seggeogs-full.png"><img decoding="async" src="../images/seggeogs-full.png" width="899" height="981" loading="lazy" alt="Sparse-view rendering comparisons between ground truth, 3DGS baselines and SegGeoGS"></a></figure>
           <div class="work-body">
           <h3><a href="https://doi.org/10.1145/3805622.3810640">Towards Robust Sparse-View 3D Gaussian Splatting via Hierarchical Depth and Multi-View Consistency</a></h3>
           <p class="meta"><strong>ACM ICMR 2026 · Oral</strong> · <em>Second student author</em></p>
           <p>With only a few views, 3D Gaussian Splatting can introduce artifacts that appear to float in space. I aligned monocular depth with sparse scene geometry and applied tighter supervision in the foreground than in the background. We also randomly masked Gaussians during depth rendering. With five views, the method averaged <span class="metric">18.22 dB PSNR</span> across five NeRF-LLFF scenes.</p>
-        </div>
-        </article>
-        <article class="work" id="real2sim" data-topics="vision embodied" data-label="Real2Sim">
-          <figure class="result"><video width="960" height="260" data-src="../images/real2sim-comparison.mp4" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-label="Original scene, Gaussian splatting and mesh comparison"></video><a href="../images/real2sim-worlds.png"><img decoding="async" src="../images/real2sim-worlds.png" width="592" height="137" loading="lazy" alt="Abstract simulation, high-fidelity simulation and real-world environments"></a></figure>
-          <div class="work-body"><h3>Real2Sim: Interactive Urban Scene Instantiation</h3>
-          <p class="meta"><strong>Research at ICT-CAS IIP-VIPL</strong> · <em>2025–2026</em></p>
-          <p>I turn real scenes into editable environments for robot navigation. After filtering moving objects from the observations, I used globally aligned 3D Gaussian Splatting to reconstruct the scene and brought it into Isaac Sim. We completed simulation tests at the Chinese Academy of Sciences Environmental Protection Science and Technology Park.</p>
         </div>
         </article>
         <article class="work" id="thermometry" data-topics="physics" data-label="Thermometry">
@@ -135,12 +101,41 @@
           <p>When the zero-phonon line is hard to measure, how else can a diamond reveal its temperature? I used electron–phonon coupling to identify two signals: broadening and redshift of the phonon sideband. I separated these changes from instrument drift and trained a ResNet with an adaptive Huber loss. On a second sample batch, fine-tuning reduced mean absolute error from <span class="metric">0.484 K to 0.045 K</span> over 20–60 °C.</p>
         </div>
         </article>
+        <article class="work" id="kv-thickets" data-topics="language" data-label="KV Thickets">
+          <figure class="result">
+            <a href="../images/kv-overview-updated.png"><img decoding="async" src="../images/kv-overview-updated.png" width="1530" height="1051" loading="lazy" alt="KV Thickets: random search in prefix-KV space"></a>
+            <a href="../images/kv-results.png"><img decoding="async" src="../images/kv-results.png" width="1745" height="970" loading="lazy" alt="Radar-chart benchmark comparisons across seven language models"></a>
+          </figure>
+          <div class="work-body">
+          <h3>KV Thickets: Task Experts from Random Prefix-Cache Perturbations</h3>
+          <p class="meta"><strong>ICLR 2027 submission</strong> · <em>Co-author</em></p>
+          <p>Can a frozen language model adapt to a task without changing the prompt? We perturbed the cached prefix keys and values, selected candidates on labeled examples and reused them across inputs. In exploratory vLLM experiments across <strong>seven models and seven benchmarks</strong>, we evaluated candidate voting on examples held out from selection. The benchmark pools had been examined previously, so the results are descriptive.</p>
+        </div>
+        </article>
         <article class="work" id="pulse" data-topics="physics" data-label="Pulse capture">
           <figure class="result"><a href="../images/pulse-results.png"><img decoding="async" src="../images/pulse-results.png" width="830" height="556" loading="lazy" alt="Measured and denoised pulse waveforms, gradient features and recovered digital sequence"></a><a href="../images/cpb-system.png"><img decoding="async" src="../images/cpb-system.png" width="393" height="275" loading="lazy" alt="Optoelectronic measurement and digital signal-processing system"></a></figure>
           <div class="work-body">
           <h3><a href="https://doi.org/10.1088/1674-1056/ae5f88">Real-Time On-Chip Nanosecond Pulse Capture with NV Centers: U-Net Denoising and Signal Reconstruction</a></h3>
           <p class="meta"><strong>Chinese Physics B</strong> · <em>Accepted manuscript, 2026 · Third author</em></p>
           <p>An <strong>AI-assisted pulse-recovery pipeline</strong> pairs U-Net denoising with physical constraints to recover weak NV-center signals. My work focused on <em>physics-aware loss design and digital signal inversion</em>, evaluated on <span class="metric">40,000</span> pulse pairs. Gradient-driven state latching and two-stage timing compensation turn denoised analog traces into digital sequences, preserving pulse transitions rather than merely smoothing noise. The pipeline achieved <span class="metric">21.39–29.56 dB</span> SNR improvement, linking learned denoising to on-chip waveform and sequence reconstruction.</p>
+        </div>
+        </article>
+        <article class="work" id="topogen" data-topics="vision language" data-label="TopoGen">
+          <figure class="result">
+            <a href="../images/topogen-method.png"><img decoding="async" src="../images/topogen-method.png" width="843" height="438" loading="lazy" alt="TopoGen topology-guided training and executable CAD generation"></a>
+            <a href="../images/cad-examples.png"><img decoding="async" src="../images/cad-examples.png" width="1595" height="971" loading="lazy" alt="Gallery of diverse CAD models from the TopoGen paper"></a>
+          </figure>
+          <div class="work-body">
+          <h3>TopoGen: Topology-Guided Multimodal Generation for Executable CadQuery Synthesis</h3>
+          <p class="meta"><em>Second author</em></p>
+          <p>Different CAD programs can produce the same shape but use different modeling operations. I built <strong>TopoCAD-1M</strong> and encoded geometric constraints as graphs to fine-tune a multimodal model on point clouds and images. Our reinforcement learning method, ToRPO, rewards the right operations as well as the final geometry.</p>
+        </div>
+        </article>
+        <article class="work" id="real2sim" data-topics="vision embodied" data-label="Real2Sim">
+          <figure class="result"><video width="960" height="260" data-src="../images/real2sim-comparison.mp4" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-label="Original scene, Gaussian splatting and mesh comparison"></video><a href="../images/real2sim-worlds.png"><img decoding="async" src="../images/real2sim-worlds.png" width="592" height="137" loading="lazy" alt="Abstract simulation, high-fidelity simulation and real-world environments"></a></figure>
+          <div class="work-body"><h3>Real2Sim: Interactive Urban Scene Instantiation</h3>
+          <p class="meta"><strong>Research at ICT-CAS IIP-VIPL</strong> · <em>2025–2026</em></p>
+          <p>I turn real scenes into editable environments for robot navigation. After filtering moving objects from the observations, I used globally aligned 3D Gaussian Splatting to reconstruct the scene and brought it into Isaac Sim. We completed simulation tests at the Chinese Academy of Sciences Environmental Protection Science and Technology Park.</p>
         </div>
         </article>
       </section>
