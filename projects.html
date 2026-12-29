@@ -8,9 +8,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="theme.js?v=20261213"></script>
   <link rel="preload" as="font" href="assets/outfit.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261213d">
+  <link rel="stylesheet" href="style.css?v=20261230a">
   <link rel="stylesheet" href="portrait-carousel.css?v=20261213c">
-  <script type="module" src="script.js?v=20261213c"></script>
+  <script type="module" src="script.js?v=20261230a"></script>
 </head>
 <body class="projects-page">
   <a class="skip-link" href="#page-content">Skip to content</a>
@@ -74,24 +74,147 @@
       <section id="open-source" aria-labelledby="open-source-title">
         <h2 id="open-source-title">Open source</h2>
         <article class="work" id="lmms-eval">
-          <figure class="result"><a href="images/lmms-eval-overview.png"><img decoding="async" src="images/lmms-eval-overview.png" width="694" height="305" loading="lazy" alt="LMMs-Eval multimodal evaluation toolkit, LMMs-Eval-Lite and LiveBench overview"></a></figure>
+          <div class="work-evidence" id="benchmarks">
+            <figure class="result">
+              <a href="images/lmms-eval-overview.png"><img decoding="async" src="images/lmms-eval-overview.png" width="694" height="305" loading="lazy" alt="Overview of the LMMs-Eval multimodal evaluation toolkit, LMMs-Eval-Lite and LiveBench."></a>
+            </figure>
+            <table aria-label="AI2D input audit and regression tests">
+              <thead><tr><th scope="col">AI2D input audit</th><th scope="col">Result</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Questions matched</th><td>3,088 / 3,088</td></tr>
+                <tr><th scope="row">Dual-version diagrams</th><td>387 / 814</td></tr>
+                <tr><th scope="row">Regression tests passed</th><td>15 / 15</td></tr>
+              </tbody>
+            </table>
+          </div>
           <div class="work-body">
-          <h3><a href="https://github.com/EvolvingLMMs-Lab/lmms-eval">LMMs-Eval: trustworthy multimodal evaluation</a></h3>
-          <p class="meta"><strong>Open-source Contributor</strong> · Oct 2026 · <em>~4.5k GitHub stars at the time</em></p>
-          <p>LMMs-Eval tests multimodal models on <strong>100+ tasks</strong> across images, video, audio and text. A community report showed that different questions about the same diagram sometimes needed different versions of the image. I checked all <span class="metric">3,088 AI2D questions</span> and added a separate task that selects the correct image for each one. Version checks and regression tests make the new inputs reproducible while preserving the original scores.</p>
-          <p class="links"><a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/issues/1576">Issue #1576</a> · <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1590">Merged PR #1590</a></p>
+            <h3><a href="https://github.com/EvolvingLMMs-Lab/lmms-eval">LMMs-Eval: trustworthy multimodal evaluation</a></h3>
+            <p class="meta">Multimodal evaluation · <time datetime="2026-10-17">Oct 2026</time> · <a class="repo-stars" href="https://github.com/EvolvingLMMs-Lab/lmms-eval/stargazers" title="4,545 GitHub stars in December 2026">4.5k stars</a></p>
+            <p>LMMs-Eval tests multimodal models on <strong>100+ tasks</strong>. A community report showed that two questions about the same diagram may need different images: one with the original labels and one with the labels masked. I audited every AI2D question and added a versioned task that selects the image per question. The original task and its historical scores remain unchanged.</p>
+            <p class="links"><a class="merged" href="https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1590">Merged PR #1590</a><a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/issues/1576">Issue #1576</a></p>
           </div>
         </article>
+        <article class="work" id="lerobot">
+          <div class="work-evidence">
+            <table class="inference-results" aria-label="SmolVLA guided inference on an RTX 4050 Laptop GPU">
+              <thead>
+                <tr><th colspan="3" scope="colgroup">LIBERO peak GPU memory <strong>−37.0%</strong></th></tr>
+                <tr><td colspan="3">1,467.0 <span aria-label="to">→</span> <strong>924.8 MiB</strong></td></tr>
+                <tr><th scope="col">Input</th><th scope="col">Median time</th><th scope="col">Matched</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">LIBERO · Obj. 1</th><td>−18.3%</td><td>20 / 20</td></tr>
+                <tr><th scope="row">LIBERO · Obj. 4</th><td>−19.7%</td><td>20 / 20</td></tr>
+                <tr><th scope="row">ALOHA</th><td>−18.7%</td><td>100 / 100</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="work-body">
+            <h3><a href="https://github.com/huggingface/lerobot">LeRobot: faster SmolVLA inference</a></h3>
+            <p class="meta">Hugging Face · <time datetime="2026-12-27">Dec 2026</time> · <a class="repo-stars" href="https://github.com/huggingface/lerobot/stargazers" title="29,788 GitHub stars in December 2026">29.8k stars</a></p>
+            <p>SmolVLA tracked gradients through the entire denoiser just to correct a predicted action. I limited tracking to the correction step. On an <strong>RTX 4050 Laptop GPU</strong>, guided inference took less time with <strong>identical actions in every paired test</strong>. A separate patch prevents invalid step counts from returning noise as a robot command.</p>
+            <p class="links"><a class="pending" href="https://github.com/huggingface/lerobot/pull/5888">Open PR #5888 · Inference</a><a class="pending" href="https://github.com/huggingface/lerobot/pull/5887">Open PR #5887 · Step count</a></p>
+          </div>
+        </article>
+        <article class="work" id="rrt-star">
+          <div class="work-evidence">
+            <figure class="result">
+              <a href="images/rrt-star-search.svg"><img src="images/rrt-star-search.svg" width="1224" height="744" alt="2D tutorial replay: RRT* grows a search tree around the walls and finds the red route at step 173. The table reports a separate 3D benchmark." loading="lazy" decoding="async"></a>
+            </figure>
+            <table aria-label="RRT* collision checks on the tutorial grid">
+              <thead><tr><th scope="col">3D collision checks</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">First path · step 95</th><td>381</td><td>151</td></tr>
+                <tr><th scope="row">600 steps</th><td>22,106</td><td>1,964</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="work-body">
+            <h3><a href="https://github.com/ai-winter/python_motion_planning">Python Motion Planning: fewer RRT* collision checks</a></h3>
+            <p class="meta">Path planning · <time datetime="2026-12-26">Dec 2026</time> · <a class="repo-stars" href="https://github.com/ai-winter/python_motion_planning/stargazers" title="1,119 GitHub stars in December 2026">1.1k stars</a></p>
+            <p>RRT* checked edges for collisions even when they could not improve the route. I moved the cost comparison ahead of collision detection when choosing parents and rewiring the tree. On the 3D tutorial grid, this eliminated <strong>91.1% of collision checks</strong> over 600 steps without changing the path or search tree.</p>
+            <p class="links"><a class="merged" href="https://github.com/ai-winter/python_motion_planning/pull/38">Merged PR #38</a></p>
+          </div>
+        </article>
+        <article class="work" id="pogema">
+          <div class="work-evidence">
+            <figure class="result agent-views">
+              <a href="images/pogema-grid.svg"><img src="images/pogema-grid.svg" width="512" height="512" alt="POGEMA agents finding their way around a shared grid of obstacles." loading="lazy" decoding="async"></a>
+              <a href="images/pogema-view.svg"><img src="images/pogema-view.svg" width="512" height="512" alt="A single agent’s field of view in POGEMA as it moves through the grid." loading="lazy" decoding="async"></a>
+            </figure>
+            <table aria-label="POGEMA episodes in which every agent reached its goal, with totals in parentheses">
+              <thead><tr><th scope="col">Episodes solved</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Generated <span>(864)</span></th><td>458</td><td>627</td></tr>
+                <tr><th scope="row">New seeds <span>(864)</span></th><td>441</td><td>608</td></tr>
+                <tr><th scope="row">MAPF <span>(1,760)</span></th><td>378</td><td>414</td></tr>
+                <tr><th scope="row">External <span>(360)</span></th><td>189</td><td>208</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="work-body">
+            <h3><a href="https://github.com/Cognitive-AI-Systems/pogema">POGEMA: helping agents get unstuck</a></h3>
+            <p class="meta">Multi-agent navigation · <time datetime="2026-12-27">Dec 2026</time> · <a class="repo-stars" href="https://github.com/Cognitive-AI-Systems/pogema/stargazers" title="311 GitHub stars in December 2026">311 stars</a></p>
+            <p>Two agents blocking each other could keep trying the same move in lockstep. I gave each agent an independent, reproducible sequence of fallback moves and ruled out visible walls. Across all four test sets, more episodes ended with <strong>every agent at its goal</strong>.</p>
+            <p class="links"><a class="pending" href="https://github.com/Cognitive-AI-Systems/pogema/pull/53">Open PR #53</a></p>
+          </div>
+        </article>
+        <article class="work" id="trimesh">
+          <div class="work-evidence">
+            <figure class="result">
+              <a href="images/trimesh-candidates.svg"><img src="images/trimesh-candidates.svg" width="1600" height="820" alt="Mesh example: as the red query point rises, the original bounds include up to 338 candidate faces (orange). The tighter bounds keep eight (teal). The timing table uses a separate tray model." loading="lazy" decoding="async"></a>
+            </figure>
+            <table aria-label="Trimesh nearest-surface benchmark for 192 query points on Windows">
+              <thead><tr><th scope="col">Tray · 192 points</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Median time <span>(ms)</span></th><td>187.8</td><td>8.5</td></tr>
+                <tr><th scope="row">Peak RAM <span>(MiB)</span></th><td>240</td><td>115</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="work-body">
+            <h3><a href="https://github.com/mikedh/trimesh">Trimesh: faster nearest-surface queries</a></h3>
+            <p class="meta">3D geometry · <time datetime="2026-12-26">Dec 2026</time> · <a class="repo-stars" href="https://github.com/mikedh/trimesh/stargazers" title="3,813 GitHub stars in December 2026">3.8k stars</a></p>
+            <p>As a query point moves away from a mesh, the original search considers more triangles. I used the distance on two axes to tighten the search along the third. In a Windows benchmark with 192 points outside a tray, median query time fell from <strong>187.8 to 8.5&nbsp;ms</strong>.</p>
+            <p class="links"><a class="pending" href="https://github.com/mikedh/trimesh/pull/2819">Open PR #2819</a></p>
+          </div>
+        </article>
+        <p class="demo-credit">Animation sources:
+          <a href="https://github.com/ai-winter/python_motion_planning/blob/7a7b9e98b59793433213934dec3b5ed97e905945/tutorials/2d/path_planner/sample_search.md">RRT* tutorial</a> ·
+          <a href="https://cognitive-ai-systems.github.io/pogema/wrappers/animation/">POGEMA</a> ·
+          <a href="https://github.com/mikedh/trimesh/pull/2819">Trimesh geometry</a> ·
+          <a href="assets/demo-credits.txt">Licenses</a>
+        </p>
       </section>
       <section id="robotics" aria-labelledby="robotics-title">
         <h2 id="robotics-title">Robotics &amp; machine vision</h2>
         <article class="work" id="eva">
-          <figure class="result"><video data-src="images/eva-demo.mp4" width="682" height="460" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-label="Animated EVA robotic arm demonstration"></video></figure>
           <div class="work-body">
             <h3><a href="https://jiahaozheng406.github.io/EVA-oss/">EVA: Embodied Vision-Language-Action Robot System</a></h3>
-            <p class="meta"><strong>Open-source robotics</strong> · <em>with Liyao Wu</em> · Jun–Sep 2024</p>
-            <p>EVA connects a six-axis robot arm to a live camera feed and a vision-language-action model. I integrated camera input, model inference and motion control, and built a browser interface for inspecting the arm in <strong>3D</strong> and controlling its movements. Python coordinates the devices and perception pipeline, while C++ handles kinematics.</p>
+            <p class="meta"><strong>Open-source robotics</strong> · <em>with Liyao Wu</em> · Prototype: Jun–Sep 2024</p>
+            <p>I connected a six-axis arm to a camera and a vision-language-action model. A synchronized 3D view tracks each joint and traces the tool’s path as the arm picks up, rotates and places objects.</p>
           </div>
+          <div class="eva-switcher" role="group" aria-label="EVA demonstrations">
+            <button type="button" aria-pressed="true" aria-controls="eva-film" data-clip="images/eva-pick.mp4" data-webm="images/eva-pick.webm">Pick &amp; place</button>
+            <button type="button" aria-pressed="false" aria-controls="eva-film" data-clip="images/eva-comparison.mp4" data-webm="images/eva-comparison.webm">Policy comparison</button>
+            <button type="button" aria-pressed="false" aria-controls="eva-film" data-clip="images/eva-demo.mp4" data-webm="images/eva-demo.webm" data-rate="0.4">Joint control</button>
+          </div>
+          <video id="eva-film" data-src="images/eva-pick.mp4" data-webm="images/eva-pick.webm" poster="images/eva-pick.jpg" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="EVA: Pick and place in simulation"></video>
+          <div class="eva-controls" hidden>
+            <button type="button" class="eva-toggle" aria-controls="eva-film" aria-label="Play" title="Play"></button>
+            <input type="range" min="0" max="1" step="0.1" value="0" aria-label="Video position" aria-controls="eva-film">
+            <span class="eva-time"></span>
+            <button type="button" class="eva-expand" aria-controls="eva-film" aria-label="Full screen" title="Full screen"></button>
+          </div>
+          <div class="work-body eva-experiment">
+            <p>Where should three suction cups land on an irregular object? We trained an Action Chunking Transformer on <strong>3,088 MuJoCo demonstrations</strong> to predict joint angles and suction commands. Across 12 shapes, five sizes and four poses, learned contact points succeeded in <span class="metric">232 of 240</span> simulated trials, compared with 144 for a center grasp.</p>
+            <p class="links"><a href="https://jiahaozheng406.github.io/EVA-oss/experiments/pick/index.html#sketch">3D replay</a> · <a href="https://jiahaozheng406.github.io/EVA-oss/experiments/pick/index.html?tab=train">Training curves</a> · <a href="https://jiahaozheng406.github.io/EVA-oss/experiments/pick/index.html?tab=atlas#size8119000">Grasp tests</a> · <a href="https://github.com/jiahaozheng406/EVA-oss/tree/pick/experiments/pick">Data</a></p>
+          </div>
+          <figure class="result eva-gallery">
+            <a href="images/eva-pick.jpg"><img src="images/eva-pick.jpg" loading="lazy" decoding="async" width="944" height="531" alt="EVA rotates two puzzle pieces in MuJoCo. The green line traces the suction tool’s path."></a>
+            <a href="images/eva-training.jpg"><img src="images/eva-training.jpg" loading="lazy" decoding="async" width="755" height="482" alt="ACT validation error over 80 training epochs, using 3,088 training and 411 validation trajectories."></a>
+            <a href="images/eva-suction.jpg"><img src="images/eva-suction.jpg" loading="lazy" decoding="async" width="1305" height="355" alt="Three suction contacts selected on a T-shaped piece at five scales, from 84% to 116%."></a>
+          </figure>
         </article>
 
         <article class="work" id="part2fullnet">

@@ -89,6 +89,81 @@ if (deferred.length && "IntersectionObserver" in window) {
 // Only play visible demos. Reduced-motion mode keeps a still frame from the same video.
 const videos = document.querySelectorAll("video[data-src]");
 const onScreen = new Set();
+// Some embedded browsers report MP4 support but fail when decoding the first frame.
+for (const video of videos) {
+  if (!video.dataset.webm) continue;
+  video.addEventListener("error", () => {
+    if (!video.currentSrc.endsWith(".mp4")) return;
+    video.dataset.src = video.dataset.webm;
+    syncVideos();
+  });
+}
+const eva = $("#eva-film");
+if (eva) {
+  const clips = document.querySelectorAll(".eva-switcher button");
+  const controls = $(".eva-controls");
+  const toggle = controls.querySelector(".eva-toggle");
+  const expand = controls.querySelector(".eva-expand");
+  const seek = controls.querySelector("input");
+  const clock = controls.querySelector(".eva-time");
+  const time = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  function progress() {
+    const duration = Number.isFinite(eva.duration) ? eva.duration : 0;
+    seek.max = duration || 1;
+    seek.value = eva.currentTime;
+    seek.style.setProperty("--played", 100 * seek.value / seek.max + "%");
+    clock.textContent = time(eva.currentTime) + " / " + time(duration);
+    seek.setAttribute("aria-valuetext", clock.textContent);
+  }
+  function showState() {
+    const label = eva.paused ? "Play" : "Pause";
+    toggle.innerHTML = icon(label);
+    toggle.setAttribute("aria-label", label);
+    toggle.title = label;
+  }
+  function toggleFilm() {
+    if (eva.paused) {
+      delete eva.dataset.paused;
+      eva.play().catch(showState);
+    } else {
+      eva.dataset.paused = "true";
+      eva.pause();
+    }
+  }
+  toggle.onclick = toggleFilm;
+  eva.onclick = () => { if (!eva.controls) toggleFilm(); };
+  seek.oninput = () => {
+    eva.currentTime = Number(seek.value);
+    progress();
+  };
+  expand.innerHTML = icon("Maximize2");
+  expand.hidden = !document.fullscreenEnabled && !eva.webkitEnterFullscreen;
+  expand.onclick = () => {
+    if (document.fullscreenEnabled) eva.requestFullscreen().catch(() => { eva.controls = true; });
+    else eva.webkitEnterFullscreen();
+  };
+  document.addEventListener("fullscreenchange", () => { eva.controls = document.fullscreenElement === eva; });
+  eva.onplay = eva.onpause = showState;
+  eva.ontimeupdate = eva.ondurationchange = progress;
+  progress();
+  showState();
+  eva.controls = false;
+  controls.hidden = false;
+  clips.forEach(button => button.addEventListener("click", () => {
+    if (button.getAttribute("aria-pressed") === "true") {
+      if (eva.paused) toggleFilm();
+      return;
+    }
+    clips.forEach(clip => clip.setAttribute("aria-pressed", String(clip === button)));
+    eva.setAttribute("aria-label", "EVA: " + button.textContent);
+    eva.removeAttribute("poster");
+    delete eva.dataset.paused;
+    eva.defaultPlaybackRate = Number(button.dataset.rate || 1);
+    eva.dataset.src = button.dataset.clip;
+    eva.dataset.webm = button.dataset.webm;
+    syncVideos();
+  }));
+}
 function syncVideos() {
   for (const video of videos) {
     const active = onScreen.has(video) && !video.closest("[inert], [hidden]") &&
@@ -96,12 +171,13 @@ function syncVideos() {
     if (active && video.dataset.src) {
       video.autoplay = false;
       video.preload = "auto";
-      video.src = video.dataset.src;
+      video.src = video.dataset.webm && !video.canPlayType('video/mp4; codecs="avc1.4D401F"')
+        ? video.dataset.webm : video.dataset.src;
       delete video.dataset.src;
-      if (video.closest("#eva")) video.defaultPlaybackRate = video.playbackRate = 0.4;
       video.load();
+      video.playbackRate = video.defaultPlaybackRate;
     }
-    if (!active || reduceMotion.matches) video.pause();
+    if (!active || reduceMotion.matches || video.dataset.paused) video.pause();
     else video.play().catch(() => {});
   }
 }

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+width="512" height="512" viewBox="0 -1100 1100 1100">
+<defs>
+<rect id="obstacle" width="70" height="70"
+fill="#84A1AE" rx="15"/>
+<style>
+.line {stroke: #84A1AE; stroke-width: 10;}
+.agent {r: 35;}
+.target {fill: none; stroke-width: 10; r: 35;}
+</style>
+</defs>
+<line class="line" x1="50.0" x2="50.0" y1="0" y2="-1100" />
+<line class="line" x1="150.0" x2="150.0" y1="0" y2="-1100" />
+<line class="line" x1="250.0" x2="250.0" y1="0" y2="-1100" />
+<line class="line" x1="350.0" x2="350.0" y1="0" y2="-1100" />
+<line class="line" x1="450.0" x2="450.0" y1="0" y2="-1100" />
+<line class="line" x1="550.0" x2="550.0" y1="0" y2="-1100" />
+<line class="line" x1="650.0" x2="650.0" y1="0" y2="-1100" />
+<line class="line" x1="750.0" x2="750.0" y1="0" y2="-1100" />
+<line class="line" x1="850.0" x2="850.0" y1="0" y2="-1100" />
+<line class="line" x1="950.0" x2="950.0" y1="0" y2="-1100" />
+<line class="line" x1="1050.0" x2="1050.0" y1="0" y2="-1100" />
+<line class="line" x1="0" x2="1100" y1="-50.0" y2="-50.0" />
+<line class="line" x1="0" x2="1100" y1="-150.0" y2="-150.0" />
+<line class="line" x1="0" x2="1100" y1="-250.0" y2="-250.0" />
+<line class="line" x1="0" x2="1100" y1="-350.0" y2="-350.0" />
+<line class="line" x1="0" x2="1100" y1="-450.0" y2="-450.0" />
+<line class="line" x1="0" x2="1100" y1="-550.0" y2="-550.0" />
+<line class="line" x1="0" x2="1100" y1="-650.0" y2="-650.0" />
+<line class="line" x1="0" x2="1100" y1="-750.0" y2="-750.0" />
+<line class="line" x1="0" x2="1100" y1="-850.0" y2="-850.0" />
+<line class="line" x1="0" x2="1100" y1="-950.0" y2="-950.0" />
+<line class="line" x1="0" x2="1100" y1="-1050.0" y2="-1050.0" />
+<use href="#obstacle" x="65" y="-135" />
+<use href="#obstacle" x="65" y="-235" />
+<use href="#obstacle" x="65" y="-335" />
+<use href="#obstacle" x="65" y="-435" />
+<use href="#obstacle" x="65" y="-535" />
+<use href="#obstacle" x="65" y="-635" />
+<use href="#obstacle" x="65" y="-735" />
+<use href="#obstacle" x="65" y="-835" />
+<use href="#obstacle" x="65" y="-935" />
+<use href="#obstacle" x="65" y="-1035" />
+<use href="#obstacle" x="165" y="-135" />
+<use href="#obstacle" x="165" y="-635" />
+<use href="#obstacle" x="165" y="-935" />
+<use href="#obstacle" x="165" y="-1035" />
+<use href="#obstacle" x="265" y="-135" />
+<use href="#obstacle" x="265" y="-435" />
+<use href="#obstacle" x="265" y="-1035" />
+<use href="#obstacle" x="365" y="-135" />
+<use href="#obstacle" x="365" y="-435" />
+<use href="#obstacle" x="365" y="-735" />
+<use href="#obstacle" x="365" y="-935" />
+<use href="#obstacle" x="365" y="-1035" />
+<use href="#obstacle" x="465" y="-135" />
+<use href="#obstacle" x="465" y="-835" />
+<use href="#obstacle" x="465" y="-1035" />
+<use href="#obstacle" x="565" y="-135" />
+<use href="#obstacle" x="565" y="-335" />
+<use href="#obstacle" x="565" y="-435" />
+<use href="#obstacle" x="565" y="-735" />
+<use href="#obstacle" x="565" y="-1035" />
+<use href="#obstacle" x="665" y="-135" />
+<use href="#obstacle" x="665" y="-435" />
+<use href="#obstacle" x="665" y="-835" />
+<use href="#obstacle" x="665" y="-935" />
+<use href="#obstacle" x="665" y="-1035" />
+<use href="#obstacle" x="765" y="-135" />
+<use href="#obstacle" x="765" y="-335" />
+<use href="#obstacle" x="765" y="-635" />
+<use href="#obstacle" x="765" y="-735" />
+<use href="#obstacle" x="765" y="-935" />
+<use href="#obstacle" x="765" y="-1035" />
+<use href="#obstacle" x="865" y="-135" />
+<use href="#obstacle" x="865" y="-235" />
+<use href="#obstacle" x="865" y="-335" />
+<use href="#obstacle" x="865" y="-635" />
+<use href="#obstacle" x="865" y="-735" />
+<use href="#obstacle" x="865" y="-935" />
+<use href="#obstacle" x="865" y="-1035" />
+<use href="#obstacle" x="965" y="-135" />
+<use href="#obstacle" x="965" y="-235" />
+<use href="#obstacle" x="965" y="-335" />
+<use href="#obstacle" x="965" y="-435" />
+<use href="#obstacle" x="965" y="-535" />
+<use href="#obstacle" x="965" y="-635" />
+<use href="#obstacle" x="965" y="-735" />
+<use href="#obstacle" x="965" y="-835" />
+<use href="#obstacle" x="965" y="-935" />
+<use href="#obstacle" x="965" y="-1035" />
+<circle class="agent" cx="200" cy="-400" fill="#c1433c" r="35"> <animate attributeName="cy" dur="15.5s" keyTimes="0.0;0.0158730159;0.0317460317;0.0476190476;0.0634920635;0.0793650794;0.0952380952;0.1111111111;0.2222222222;0.2380952381;0.253968254;0.6825396825;0.6984126984;0.746031746;0.7619047619;0.7777777778;0.8253968254;0.8412698413;0.8571428571;0.9206349206;0.9365079365;1.0" repeatCount="indefinite" values="-400;-400;-400;-300;-400;-400;-300;-200;-200;-300;-200;-200;-300;-300;-200;-300;-300;-200;-300;-300;-200;-200"/>
+<animate attributeName="cx" dur="15.5s" keyTimes="0.0;0.0158730159;0.1587301587;0.1746031746;0.2063492063;0.2222222222;0.3333333333;0.3492063492;0.3650793651;0.380952381;0.3968253968;0.4126984127;0.4285714286;0.4444444444;0.5079365079;0.5238095238;0.5555555556;0.5714285714;0.5873015873;0.6031746032;0.6984126984;0.7142857143;0.7301587302;0.746031746;0.7777777778;0.7936507937;0.8571428571;0.873015873;1.0" repeatCount="indefinite" values="200;200;200;300;300;200;200;300;200;200;300;300;400;300;300;400;400;300;400;500;500;400;300;400;400;300;300;200;200"/>
+<animate attributeName="visibility" dur="15.5s" keyTimes="0.0;0.0158730159;1.0" repeatCount="indefinite" values="visible;visible;visible"/> </circle>
+<circle class="agent" cx="900" cy="-400" fill="#2e6f9e" r="35"> <animate attributeName="cy" dur="15.5s" keyTimes="0.0;0.0158730159;0.0952380952;0.1111111111;0.2698412698;0.2857142857;0.3015873016;0.3174603175;0.3333333333;0.3492063492;0.380952381;0.3968253968;0.4603174603;0.4761904762;1.0" repeatCount="indefinite" values="-400;-400;-400;-500;-500;-600;-500;-500;-600;-500;-500;-600;-600;-500;-500"/>
+<animate attributeName="cx" dur="15.5s" keyTimes="0.0;0.0158730159;0.0317460317;0.0476190476;0.0634920635;0.0793650794;0.1111111111;0.126984127;0.1587301587;0.1746031746;0.1904761905;0.2063492063;0.2222222222;0.253968254;0.2698412698;0.3492063492;0.3650793651;0.380952381;0.3968253968;0.4126984127;0.4285714286;0.4444444444;0.4603174603;0.4920634921;0.5079365079;1.0" repeatCount="indefinite" values="900;900;800;900;900;800;800;700;700;800;700;800;700;700;600;600;500;600;600;500;500;400;300;300;200;200"/>
+<animate attributeName="visibility" dur="15.5s" keyTimes="0.0;0.0158730159;0.4920634921;0.5079365079;1.0" repeatCount="indefinite" values="visible;visible;visible;hidden;hidden"/> </circle>
+<circle class="agent" cx="600" cy="-200" fill="#6e81af" r="35"> <animate attributeName="cy" dur="15.5s" keyTimes="0.0;0.0158730159;0.253968254;0.2698412698;0.4444444444;0.4603174603;0.4761904762;0.4920634921;0.5238095238;0.5396825397;0.5555555556;0.5714285714;0.5873015873;0.6666666667;0.6825396825;0.7301587302;0.746031746;0.7936507937;0.8095238095;0.8253968254;0.8412698413;0.8571428571;0.873015873;0.8888888889;0.9523809524;0.9682539683;1.0" repeatCount="indefinite" values="-200;-200;-200;-300;-300;-400;-300;-400;-400;-300;-300;-400;-500;-500;-600;-600;-500;-500;-600;-500;-500;-600;-600;-500;-500;-600;-600"/>
+<animate attributeName="cx" dur="15.5s" keyTimes="0.0;0.0158730159;0.0317460317;0.0634920635;0.0793650794;0.0952380952;0.1428571429;0.1587301587;0.1746031746;0.1904761905;0.2063492063;0.2222222222;0.2380952381;0.253968254;0.2698412698;0.2857142857;0.3015873016;0.3174603175;0.380952381;0.3968253968;0.4126984127;0.4285714286;0.4444444444;0.6031746032;0.619047619;0.7142857143;0.7301587302;0.7619047619;0.7777777778;0.7936507937;0.8253968254;0.8412698413;0.8888888889;0.9047619048;0.9206349206;1.0" repeatCount="indefinite" values="600;600;500;500;400;500;500;600;600;500;500;400;400;300;300;400;300;200;200;300;200;300;200;200;300;300;400;400;300;400;400;300;300;200;300;300"/>
+<animate attributeName="visibility" dur="15.5s" keyTimes="0.0;0.0158730159;1.0" repeatCount="indefinite" values="visible;visible;visible"/> </circle>
+<circle class="agent" cx="800" cy="-200" fill="#00b9c8" r="35"> <animate attributeName="cy" dur="15.5s" keyTimes="0.0;0.0158730159;0.1746031746;0.1904761905;0.3015873016;0.3174603175;0.3492063492;0.3650793651;0.4603174603;0.4761904762;0.746031746;0.7619047619;0.8888888889;0.9047619048;0.9206349206;1.0" repeatCount="indefinite" values="-200;-200;-200;-300;-300;-200;-200;-300;-300;-200;-200;-300;-300;-400;-300;-300"/>
+<animate attributeName="cx" dur="15.5s" keyTimes="0.0;0.0158730159;0.0317460317;0.0476190476;0.0634920635;0.0793650794;0.0952380952;0.1111111111;0.1587301587;0.1746031746;0.3174603175;0.3333333333;0.3492063492;0.5079365079;0.5238095238;0.7301587302;0.746031746;0.8095238095;0.8253968254;0.8412698413;0.8571428571;0.873015873;0.8888888889;0.9365079365;0.9523809524;0.9682539683;0.9841269841;1.0" repeatCount="indefinite" values="800;800;800;700;800;700;700;800;800;700;700;600;700;700;600;600;500;500;400;500;400;400;500;500;400;300;200;200"/>
+<animate attributeName="visibility" dur="15.5s" keyTimes="0.0;0.0158730159;1.0" repeatCount="indefinite" values="visible;visible;visible"/> </circle>
+<circle class="target" cx="500" cy="-500" r="35" stroke="#c1433c"> <animate attributeName="visibility" dur="15.5s" keyTimes="0.0;0.0158730159;1.0" repeatCount="indefinite" values="visible;visible;visible"/> </circle>
+<circle class="target" cx="200" cy="-500" r="35" stroke="#2e6f9e"> <animate attributeName="visibility" dur="15.5s" keyTimes="0.0;0.0158730159;0.4920634921;0.5079365079;1.0" repeatCount="indefinite" values="visible;visible;visible;hidden;hidden"/> </circle>
+<circle class="target" cx="300" cy="-800" r="35" stroke="#6e81af"> <animate attributeName="visibility" dur="15.5s" keyTimes="0.0;0.0158730159;1.0" repeatCount="indefinite" values="visible;visible;visible"/> </circle>
+<circle class="target" cx="900" cy="-500" r="35" stroke="#00b9c8"> <animate attributeName="visibility" dur="15.5s" keyTimes="0.0;0.0158730159;1.0" repeatCount="indefinite" values="visible;visible;visible"/> </circle>
+</svg>
