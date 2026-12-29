@@ -481,14 +481,20 @@ footer a:not(.to-top) { font-size: 13px; }
 .eva-controls input { appearance: none; flex: 1; min-width: 0; height: 30px; margin: 0; cursor: pointer; background: linear-gradient(to right, var(--link) var(--played,0%), var(--line) 0) left center / 100% 3px no-repeat; }
 .eva-controls input::-webkit-slider-thumb { appearance: none; width: 10px; height: 10px; background: var(--link); border-radius: 50%; }
 .eva-controls input::-moz-range-thumb { border: 0; width: 10px; height: 10px; background: var(--link); border-radius: 50%; }
-.eva-experiment { margin: 4px 0 14px; }
-#eva .eva-gallery { grid-template-columns: 1fr .88fr 1.65fr; gap: 12px; }
-#eva .eva-gallery :is(a,img) { max-height: none; }
+.eva-experiment { margin-top: 4px; }
+.eva-experiment .links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.eva-experiment .links a { position: relative; }
+.eva-experiment .links a + a::before {
+  content: "·"; position: absolute; right: 100%; width: 24px; text-align: center;
+  color: var(--muted); pointer-events: none;
+}
 #eva .metric { white-space: nowrap; }
 @media (max-width: 600px) {
   #eva .eva-switcher { justify-content: space-between; font-size: 13px; gap: 6px; }
-  #eva .eva-gallery { grid-template-columns: 1.13fr 1fr; gap: 8px; }
-  #eva .eva-gallery a:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 385px) {
+  .eva-experiment .links { display: grid; grid-template-columns: max-content max-content; }
+  .eva-experiment .links a:nth-child(3)::before { content: none; }
 }
 .work h3 a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--link) 29%, transparent); text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .work h3 a:hover { text-decoration-color: var(--link); }
